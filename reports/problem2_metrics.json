@@ -1,0 +1,450 @@
+{
+  "generated_at_utc": "2026-12-08T15:00:32.066112+00:00",
+  "problem": "Problem 2 (Wariant A): Grupowanie stref klimatycznych stacji pogodowych",
+  "random_seed": 42,
+  "execution_time_seconds": 77.17,
+  "station_aggregation": {
+    "input_clean_parquet": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/data/processed/gsod_clean.parquet",
+    "output_profiles_parquet": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/data/processed/station_climate_profiles.parquet",
+    "min_station_days": 365,
+    "min_active_months": 10,
+    "total_unique_stations": 15201,
+    "stations_retained_for_clustering": 13587,
+    "retained_pct": 89.38,
+    "cached_in_spark": true
+  },
+  "preprocessing_pipeline": {
+    "stages": [
+      "Imputer(median)",
+      "VectorAssembler",
+      "StandardScaler(withMean=False, withStd=True)"
+    ],
+    "feature_columns": [
+      "mean_temp",
+      "temp_std",
+      "annual_temp_amplitude",
+      "mean_dew_depression",
+      "mean_wdsp",
+      "mean_prcp",
+      "rain_freq",
+      "snow_freq",
+      "fog_freq",
+      "thunder_freq",
+      "elev_m"
+    ],
+    "geo_coords_excluded_from_features": [
+      "LAT",
+      "LON"
+    ],
+    "geo_coords_role": "Niezależna walidacja geograficzna na mapie świata"
+  },
+  "k_values_tested": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "all_configurations": [
+    {
+      "algorithm": "KMeans",
+      "k": 3,
+      "silhouette_score": 0.28812,
+      "training_cost": 108076.88,
+      "min_cluster_size": 2237,
+      "max_cluster_size": 6001,
+      "cluster_sizes": [
+        6001,
+        2237,
+        5349
+      ],
+      "fit_time_seconds": 4.27
+    },
+    {
+      "algorithm": "BisectingKMeans",
+      "k": 3,
+      "silhouette_score": 0.282556,
+      "training_cost": 106223.65,
+      "min_cluster_size": 2564,
+      "max_cluster_size": 6517,
+      "cluster_sizes": [
+        4506,
+        2564,
+        6517
+      ],
+      "fit_time_seconds": 6.27
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 4,
+      "silhouette_score": 0.298411,
+      "training_cost": 94527.89,
+      "min_cluster_size": 1920,
+      "max_cluster_size": 4509,
+      "cluster_sizes": [
+        4509,
+        1920,
+        4484,
+        2674
+      ],
+      "fit_time_seconds": 3.4
+    },
+    {
+      "algorithm": "BisectingKMeans",
+      "k": 4,
+      "silhouette_score": 0.267096,
+      "training_cost": 95846.38,
+      "min_cluster_size": 2564,
+      "max_cluster_size": 4506,
+      "cluster_sizes": [
+        4506,
+        2564,
+        2693,
+        3824
+      ],
+      "fit_time_seconds": 5.4
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 5,
+      "silhouette_score": 0.312941,
+      "training_cost": 83833.22,
+      "min_cluster_size": 1593,
+      "max_cluster_size": 3899,
+      "cluster_sizes": [
+        1794,
+        3729,
+        3899,
+        1593,
+        2572
+      ],
+      "fit_time_seconds": 2.53
+    },
+    {
+      "algorithm": "BisectingKMeans",
+      "k": 5,
+      "silhouette_score": 0.258393,
+      "training_cost": 88529.77,
+      "min_cluster_size": 1002,
+      "max_cluster_size": 3824,
+      "cluster_sizes": [
+        3504,
+        1002,
+        2564,
+        2693,
+        3824
+      ],
+      "fit_time_seconds": 7.53
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 6,
+      "silhouette_score": 0.255449,
+      "training_cost": 79013.19,
+      "min_cluster_size": 1400,
+      "max_cluster_size": 3599,
+      "cluster_sizes": [
+        1683,
+        1400,
+        3599,
+        2894,
+        2546,
+        1465
+      ],
+      "fit_time_seconds": 3.05
+    },
+    {
+      "algorithm": "BisectingKMeans",
+      "k": 6,
+      "silhouette_score": 0.247173,
+      "training_cost": 82153.77,
+      "min_cluster_size": 1002,
+      "max_cluster_size": 3504,
+      "cluster_sizes": [
+        3504,
+        1002,
+        2564,
+        2693,
+        1478,
+        2346
+      ],
+      "fit_time_seconds": 7.64
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 7,
+      "silhouette_score": 0.298385,
+      "training_cost": 72183.1,
+      "min_cluster_size": 1254,
+      "max_cluster_size": 2934,
+      "cluster_sizes": [
+        1898,
+        1254,
+        2934,
+        2777,
+        1932,
+        1414,
+        1378
+      ],
+      "fit_time_seconds": 2.43
+    },
+    {
+      "algorithm": "BisectingKMeans",
+      "k": 7,
+      "silhouette_score": 0.250648,
+      "training_cost": 77637.25,
+      "min_cluster_size": 736,
+      "max_cluster_size": 3504,
+      "cluster_sizes": [
+        3504,
+        1002,
+        2564,
+        1957,
+        736,
+        1478,
+        2346
+      ],
+      "fit_time_seconds": 7.93
+    },
+    {
+      "algorithm": "KMeans",
+      "k": 8,
+      "silhouette_score": 0.300877,
+      "training_cost": 68002.93,
+      "min_cluster_size": 1002,
+      "max_cluster_size": 2945,
+      "cluster_sizes": [
+        1830,
+        1002,
+        2945,
+        1071,
+        1314,
+        1869,
+        1313,
+        2243
+      ],
+      "fit_time_seconds": 3.15
+    },
+    {
+      "algorithm": "BisectingKMeans",
+      "k": 8,
+      "silhouette_score": 0.256214,
+      "training_cost": 73136.29,
+      "min_cluster_size": 736,
+      "max_cluster_size": 3504,
+      "cluster_sizes": [
+        3504,
+        1002,
+        1165,
+        1399,
+        1957,
+        736,
+        2346,
+        1478
+      ],
+      "fit_time_seconds": 7.93
+    }
+  ],
+  "best_models": {
+    "kmeans": {
+      "model_path": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem2_kmeans",
+      "reload_verified": true,
+      "best_k": 5,
+      "best_silhouette": 0.312941,
+      "training_cost": 83833.22,
+      "cluster_profiles": [
+        {
+          "cluster_id": 4,
+          "station_count": 2572,
+          "mean_temp": 32.4192,
+          "temp_std": 23.5026,
+          "annual_temp_amplitude": 59.9162,
+          "mean_dew_depression": 8.7454,
+          "mean_wdsp": 6.3178,
+          "mean_prcp": 0.0392,
+          "rain_freq": 0.193,
+          "snow_freq": 0.2126,
+          "fog_freq": 0.0555,
+          "thunder_freq": 0.0221,
+          "elev_m": 350.8918,
+          "mean_abs_lat": 56.0273,
+          "mean_obs_days": 3339.2873,
+          "station_share_pct": 18.93,
+          "top_countries": "RS (915), CA (621), US (509)",
+          "climate_label": "Polarny / subpolarny śnieżny",
+          "climate_description": "Bardzo niskie temperatury (śr. 32.4°F), częste opady śniegu (21.3% dni) i duża zmienność sezonowa (amplituda 59.9°F)."
+        },
+        {
+          "cluster_id": 1,
+          "station_count": 3729,
+          "mean_temp": 52.765,
+          "temp_std": 14.5911,
+          "annual_temp_amplitude": 36.8785,
+          "mean_dew_depression": 9.0446,
+          "mean_wdsp": 6.4418,
+          "mean_prcp": 0.0774,
+          "rain_freq": 0.3943,
+          "snow_freq": 0.0865,
+          "fog_freq": 0.1183,
+          "thunder_freq": 0.049,
+          "elev_m": 251.1427,
+          "mean_abs_lat": 44.2544,
+          "mean_obs_days": 3458.6337,
+          "station_share_pct": 27.45,
+          "top_countries": "US (1171), JA (204), UK (170)",
+          "climate_label": "Umiarkowany morski / wietrzno-deszczowy",
+          "climate_description": "Łagodny zakres temperatur (śr. 52.8°F, amplituda 36.9°F), częste opady deszczu (39.4% dni) i silniejszy wiatr (śr. 6.4 kt)."
+        },
+        {
+          "cluster_id": 2,
+          "station_count": 3899,
+          "mean_temp": 60.4179,
+          "temp_std": 10.2013,
+          "annual_temp_amplitude": 24.9537,
+          "mean_dew_depression": 10.3692,
+          "mean_wdsp": 7.3689,
+          "mean_prcp": 0.0436,
+          "rain_freq": 0.0648,
+          "snow_freq": 0.0026,
+          "fog_freq": 0.0112,
+          "thunder_freq": 0.0089,
+          "elev_m": 195.0164,
+          "mean_abs_lat": 36.0898,
+          "mean_obs_days": 2573.3152,
+          "station_share_pct": 28.7,
+          "top_countries": "US (850), BR (465), AS (449)",
+          "climate_label": "Umiarkowany łagodny",
+          "climate_description": "Klimat umiarkowany o zrównoważonych warunkach (śr. 60.4°F, amplituda 25.0°F, deszcz 6.5% dni)."
+        },
+        {
+          "cluster_id": 0,
+          "station_count": 1794,
+          "mean_temp": 60.6048,
+          "temp_std": 14.9924,
+          "annual_temp_amplitude": 38.5192,
+          "mean_dew_depression": 24.3056,
+          "mean_wdsp": 5.8831,
+          "mean_prcp": 0.0328,
+          "rain_freq": 0.1176,
+          "snow_freq": 0.0314,
+          "fog_freq": 0.0209,
+          "thunder_freq": 0.0389,
+          "elev_m": 1163.1115,
+          "mean_abs_lat": 33.0934,
+          "mean_obs_days": 3042.8556,
+          "station_share_pct": 13.2,
+          "top_countries": "US (472), CH (139), SF (96)",
+          "climate_label": "Suchy / pustynny i wyżynny",
+          "climate_description": "Bardzo suche powietrze (depresja punktu rosy 24.3°F), niskie opady (11.8% dni, śr. 0.033 cala/dzień) oraz duża średnia wysokość (1163 m n.p.m.)."
+        },
+        {
+          "cluster_id": 3,
+          "station_count": 1593,
+          "mean_temp": 77.0104,
+          "temp_std": 5.4624,
+          "annual_temp_amplitude": 12.1885,
+          "mean_dew_depression": 9.3676,
+          "mean_wdsp": 4.4586,
+          "mean_prcp": 0.1675,
+          "rain_freq": 0.3329,
+          "snow_freq": 0.001,
+          "fog_freq": 0.0499,
+          "thunder_freq": 0.1589,
+          "elev_m": 225.622,
+          "mean_abs_lat": 16.1807,
+          "mean_obs_days": 3320.2549,
+          "station_share_pct": 11.72,
+          "top_countries": "US (171), TH (129), ID (116)",
+          "climate_label": "Tropikalny / subtropikalny wilgotny",
+          "climate_description": "Wysokie i stabilne temperatury (śr. 77.0°F, niska amplituda 12.2°F), częste deszcze (33.3% dni) i burze (15.9% dni)."
+        }
+      ]
+    },
+    "bisecting_kmeans": {
+      "model_path": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem2_bisecting",
+      "reload_verified": true,
+      "best_k": 3,
+      "best_silhouette": 0.282556,
+      "training_cost": 106223.65,
+      "cluster_profiles": [
+        {
+          "cluster_id": 2,
+          "station_count": 6517,
+          "mean_temp": 41.7625,
+          "temp_std": 19.2962,
+          "annual_temp_amplitude": 49.2035,
+          "mean_dew_depression": 9.9032,
+          "mean_wdsp": 6.4298,
+          "mean_prcp": 0.0508,
+          "rain_freq": 0.2364,
+          "snow_freq": 0.1375,
+          "fog_freq": 0.0744,
+          "thunder_freq": 0.0305,
+          "elev_m": 465.7035,
+          "mean_abs_lat": 50.0762,
+          "mean_obs_days": 3275.1998,
+          "station_share_pct": 47.96,
+          "top_countries": "US (1803), RS (979), CA (930)",
+          "climate_label": "Umiarkowany chłodny kontynentalny",
+          "climate_description": "Wyraźne pory roku o wysokiej amplitudzie rocznej (49.2°F), chłodne zimy ze śniegiem (13.8% dni) i średniej temp. 41.8°F."
+        },
+        {
+          "cluster_id": 0,
+          "station_count": 4506,
+          "mean_temp": 65.5034,
+          "temp_std": 9.8389,
+          "annual_temp_amplitude": 24.1912,
+          "mean_dew_depression": 14.9927,
+          "mean_wdsp": 7.0243,
+          "mean_prcp": 0.0399,
+          "rain_freq": 0.1052,
+          "snow_freq": 0.0042,
+          "fog_freq": 0.0175,
+          "thunder_freq": 0.0195,
+          "elev_m": 320.69,
+          "mean_abs_lat": 32.2371,
+          "mean_obs_days": 2699.3504,
+          "station_share_pct": 33.16,
+          "top_countries": "US (880), AS (515), BR (475)",
+          "climate_label": "Umiarkowany ciepły / przejściowy suchszy",
+          "climate_description": "Ciepły klimat umiarkowany/śródziemnomorski (śr. 65.5°F), umiarkowana suchość powietrza (depresja 15.0°F) i niski udział śniegu (0.4%)."
+        },
+        {
+          "cluster_id": 1,
+          "station_count": 2564,
+          "mean_temp": 70.121,
+          "temp_std": 7.8564,
+          "annual_temp_amplitude": 18.6327,
+          "mean_dew_depression": 9.1484,
+          "mean_wdsp": 5.0802,
+          "mean_prcp": 0.1459,
+          "rain_freq": 0.369,
+          "snow_freq": 0.0087,
+          "fog_freq": 0.0706,
+          "thunder_freq": 0.1213,
+          "elev_m": 222.7124,
+          "mean_abs_lat": 24.7206,
+          "mean_obs_days": 3416.36,
+          "station_share_pct": 18.87,
+          "top_countries": "US (490), TH (127), CH (127)",
+          "climate_label": "Tropikalny / subtropikalny wilgotny",
+          "climate_description": "Wysokie i stabilne temperatury (śr. 70.1°F, niska amplituda 18.6°F), częste deszcze (36.9% dni) i burze (12.1% dni)."
+        }
+      ]
+    }
+  },
+  "winner_by_silhouette": {
+    "algorithm": "KMeans",
+    "best_k": 5,
+    "silhouette_score": 0.312941,
+    "training_cost": 83833.22
+  },
+  "artifacts": {
+    "grid_comparison_csv": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/problem2_grid_comparison.csv",
+    "cluster_profiles_csv": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/problem2_cluster_profiles.csv",
+    "elbow_silhouette_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/08_problem2_elbow_silhouette.png",
+    "cluster_profiles_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/09_problem2_cluster_profiles.png",
+    "world_map_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/10_problem2_climate_world_map.png"
+  }
+}

@@ -32,16 +32,20 @@ paths:
   raw_parquet: "data/processed/gsod_raw.parquet"
   stations_parquet: "data/processed/stations.parquet"
   clean_parquet: "data/processed/gsod_clean.parquet"
+  station_profiles_parquet: "data/processed/station_climate_profiles.parquet"
 
   # Katalogi wynikowe (wytrenowane modele, raporty metryk, wykresy)
   models_dir: "models"
   problem1_lr_model: "models/problem1_lr"
   problem1_tree_model: "models/problem1_tree"
+  problem2_kmeans_model: "models/problem2_kmeans"
+  problem2_bisecting_model: "models/problem2_bisecting"
   reports_dir: "reports"
   figures_dir: "reports/figures"
   cleaning_summary_json: "reports/cleaning_summary.json"
   eda_summary_json: "reports/eda_summary.json"
   problem1_metrics_json: "reports/problem1_metrics.json"
+  problem2_metrics_json: "reports/problem2_metrics.json"
 
 ingestion:
   # Czy dołączać metadane stacji NOAA ISD (LAT, LON, ELEV_M, CTRY, STATION_NAME)
@@ -216,14 +220,32 @@ ml:
       max_depth: [4, 6]
       step_size: [0.05, 0.1]
 
-  # Problem 2: Uczenie nienadzorowane (grupowanie / odkrywanie częstych wzorców)
+  # Problem 2: Uczenie nienadzorowane — grupowanie stref klimatycznych stacji (KMeans vs BisectingKMeans)
   clustering:
+    min_station_days: 365
+    min_active_months: 10
+    # Cechy klimatyczne do grupowania (celowo bez LAT/LON, aby mapa świata stanowiła
+    # niezależną walidację domenową odkrytych reżimów klimatycznych)
+    feature_columns:
+      - "mean_temp"
+      - "temp_std"
+      - "annual_temp_amplitude"
+      - "mean_dew_depression"
+      - "mean_wdsp"
+      - "mean_prcp"
+      - "rain_freq"
+      - "snow_freq"
+      - "fog_freq"
+      - "thunder_freq"
+      - "elev_m"
+    imputer_strategy: "median"
+    k_values: [3, 4, 5, 6, 7, 8]
     kmeans:
-      k: [3, 4, 5, 6, 8, 10]
-      max_iter: [30]
+      max_iter: 50
+      init_mode: "k-means||"
     bisecting_kmeans:
-      k: [3, 4, 5, 6, 8, 10]
-      max_iter: [30]
+      max_iter: 50
+      min_divisible_cluster_size: 1.0
 
   fpm:
     fp_growth:
