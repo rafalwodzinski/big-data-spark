@@ -1,0 +1,135 @@
+{
+  "generated_at_utc": "2026-12-08T14:04:18.151819+00:00",
+  "input_path": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/data/processed/gsod_clean.parquet",
+  "execution_time_seconds": 267.1,
+  "total_rows": 42486204,
+  "correlation_complete_rows": 15937899,
+  "correlation_complete_pct": 37.5131,
+  "high_correlation_threshold": 0.7,
+  "strong_correlations": [
+    {
+      "feature_1": "TEMP",
+      "feature_2": "MAX",
+      "pearson_r": 0.9806,
+      "spearman_rho": 0.976,
+      "max_abs_corr": 0.9806
+    },
+    {
+      "feature_1": "TEMP",
+      "feature_2": "MIN",
+      "pearson_r": 0.9764,
+      "spearman_rho": 0.9713,
+      "max_abs_corr": 0.9764
+    },
+    {
+      "feature_1": "STP",
+      "feature_2": "ELEV_M",
+      "pearson_r": -0.9735,
+      "spearman_rho": -0.8705,
+      "max_abs_corr": 0.9735
+    },
+    {
+      "feature_1": "DEWP",
+      "feature_2": "MIN",
+      "pearson_r": 0.9438,
+      "spearman_rho": 0.9305,
+      "max_abs_corr": 0.9438
+    },
+    {
+      "feature_1": "MAX",
+      "feature_2": "MIN",
+      "pearson_r": 0.929,
+      "spearman_rho": 0.9147,
+      "max_abs_corr": 0.929
+    },
+    {
+      "feature_1": "TEMP",
+      "feature_2": "DEWP",
+      "pearson_r": 0.9178,
+      "spearman_rho": 0.8949,
+      "max_abs_corr": 0.9178
+    },
+    {
+      "feature_1": "WDSP",
+      "feature_2": "MXSPD",
+      "pearson_r": 0.868,
+      "spearman_rho": 0.8641,
+      "max_abs_corr": 0.868
+    },
+    {
+      "feature_1": "DEWP",
+      "feature_2": "MAX",
+      "pearson_r": 0.866,
+      "spearman_rho": 0.8325,
+      "max_abs_corr": 0.866
+    }
+  ],
+  "target_correlations_pearson": {
+    "PRCP": 0.304,
+    "is_thunder": 0.2685,
+    "DEWP": 0.2263,
+    "SLP": -0.1963,
+    "MIN": 0.1575,
+    "MXSPD": 0.1441,
+    "VISIB": -0.1011,
+    "WDSP": 0.0991,
+    "TEMP": 0.0912,
+    "ELEV_M": -0.0827,
+    "is_fog": 0.0697,
+    "STP": 0.0483,
+    "MAX": 0.0432,
+    "is_snow": -0.022,
+    "LAT": 0.0204
+  },
+  "target_correlations_spearman": {
+    "PRCP": 0.5354,
+    "is_thunder": 0.2688,
+    "DEWP": 0.1905,
+    "SLP": -0.181,
+    "MXSPD": 0.1263,
+    "MIN": 0.1138,
+    "VISIB": -0.097,
+    "WDSP": 0.0899,
+    "ELEV_M": -0.0774,
+    "is_snow": -0.0726,
+    "is_fog": -0.0395,
+    "TEMP": 0.0379,
+    "LAT": 0.0143,
+    "MAX": -0.0101,
+    "STP": -0.0001
+  },
+  "class_balance": {
+    "target_column": "is_rain",
+    "total_rows": 42486204,
+    "negative_count": 32265033,
+    "positive_count": 10221171,
+    "positive_rate_pct": 24.0576,
+    "imbalance_ratio_neg_to_pos": 3.1567,
+    "temporal_split_train_end_year": 2015,
+    "train_rows": 29289217,
+    "train_share_of_total_pct": 68.9382,
+    "train_positive_rate_pct": 24.0591,
+    "test_rows": 13196987,
+    "test_share_of_total_pct": 31.0618,
+    "recommended_balanced_weight_pos": 2.0782,
+    "recommended_balanced_weight_neg": 0.6584
+  },
+  "generated_csv_reports": [
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/eda_descriptive_stats.csv",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/eda_class_balance.csv",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/eda_frshtt_frequencies.csv",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/eda_corr_pearson.csv",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/eda_corr_spearman.csv",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/eda_strong_correlations.csv",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/eda_histograms.csv",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/eda_monthly_seasonality.csv",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/eda_yearly_trends.csv"
+  ],
+  "generated_figures": [
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/01_correlation_heatmap_pearson.png",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/02_correlation_heatmap_spearman.png",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/03_feature_distributions.png",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/04_class_balance_and_frshtt.png",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/05_seasonality_and_yearly_trends.png"
+  ]
+}

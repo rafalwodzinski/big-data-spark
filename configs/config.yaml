@@ -38,6 +38,7 @@ paths:
   reports_dir: "reports"
   figures_dir: "reports/figures"
   cleaning_summary_json: "reports/cleaning_summary.json"
+  eda_summary_json: "reports/eda_summary.json"
 
 ingestion:
   # Czy dołączać metadane stacji NOAA ISD (LAT, LON, ELEV_M, CTRY, STATION_NAME)
@@ -83,6 +84,54 @@ cleaning:
 
   # Docelowa liczba plików partycji wynikowego zbioru gsod_clean.parquet
   output_num_files: 32
+
+eda:
+  # Planowana zmienna celu dla Problemu 1 (klasyfikacja)
+  target_column: "is_rain"
+  # Kolumny numeryczne do statystyk opisowych (summary + approxQuantile)
+  numeric_columns:
+    - "TEMP"
+    - "DEWP"
+    - "MAX"
+    - "MIN"
+    - "SLP"
+    - "STP"
+    - "VISIB"
+    - "WDSP"
+    - "MXSPD"
+    - "PRCP"
+    - "LAT"
+    - "LON"
+    - "ELEV_M"
+  # Kolumny do macierzy korelacji (Pearson i Spearman w pyspark.ml.stat.Correlation)
+  correlation_columns:
+    - "TEMP"
+    - "DEWP"
+    - "MAX"
+    - "MIN"
+    - "SLP"
+    - "STP"
+    - "VISIB"
+    - "WDSP"
+    - "MXSPD"
+    - "PRCP"
+    - "LAT"
+    - "ELEV_M"
+    - "is_rain"
+    - "is_snow"
+    - "is_fog"
+    - "is_thunder"
+  # Główne cechy do rozproszonych histogramów
+  histogram_columns:
+    - "TEMP"
+    - "DEWP"
+    - "SLP"
+    - "WDSP"
+    - "VISIB"
+    - "PRCP"
+  histogram_bins: 40
+  quantile_relative_error: 0.001
+  high_correlation_threshold: 0.70
 
 split:
   # Proporcje podziału na zbiór treningowy / walidacyjny / testowy (dla podziału losowego)

@@ -1,0 +1,7 @@
+phenomenon,label_pl,positive_count,positive_pct
+is_rain,Deszcz / mżawka (Rain),10221171,24.0576
+is_snow,Śnieg / krupa (Snow),3171503,7.4648
+is_fog,Mgła (Fog),2534773,5.9661
+is_thunder,Burza (Thunder),2016775,4.7469
+is_hail,Grad (Hail),49261,0.1159
+is_tornado,Tornado / lej (Tornado),3957,0.0093
