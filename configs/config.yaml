@@ -46,6 +46,7 @@ paths:
   eda_summary_json: "reports/eda_summary.json"
   problem1_metrics_json: "reports/problem1_metrics.json"
   problem2_metrics_json: "reports/problem2_metrics.json"
+  evaluation_verification_json: "reports/evaluation_verification.json"
 
 ingestion:
   # Czy dołączać metadane stacji NOAA ISD (LAT, LON, ELEV_M, CTRY, STATION_NAME)

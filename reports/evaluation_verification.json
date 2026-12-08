@@ -1,0 +1,157 @@
+{
+  "generated_at_utc": "2026-12-08T15:07:31.015257+00:00",
+  "retraining_performed": false,
+  "execution_time_seconds": 90.91,
+  "all_checks_passed": true,
+  "problem1_verification": {
+    "inference_time_seconds": 86.52,
+    "test_rows_evaluated": 13196987,
+    "logistic_regression": {
+      "model_loaded_from": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem1_lr",
+      "metrics_match": {
+        "passed": true,
+        "tolerance": 0.0001,
+        "details": {
+          "roc_auc": {
+            "saved": 0.798832,
+            "reproduced": 0.798832,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "pr_auc": {
+            "saved": 0.521633,
+            "reproduced": 0.521633,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "accuracy": {
+            "saved": 0.706609,
+            "reproduced": 0.706609,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "balanced_accuracy": {
+            "saved": 0.727822,
+            "reproduced": 0.727822,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "precision": {
+            "saved": 0.437483,
+            "reproduced": 0.437483,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "recall": {
+            "saved": 0.768703,
+            "reproduced": 0.768703,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "f1_score": {
+            "saved": 0.557616,
+            "reproduced": 0.557616,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "specificity": {
+            "saved": 0.686942,
+            "reproduced": 0.686942,
+            "abs_diff": 0.0,
+            "passed": true
+          }
+        }
+      },
+      "confusion_matrix_exact_match": true
+    },
+    "gbt_classifier": {
+      "model_loaded_from": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem1_tree",
+      "metrics_match": {
+        "passed": true,
+        "tolerance": 0.0001,
+        "details": {
+          "roc_auc": {
+            "saved": 0.884762,
+            "reproduced": 0.884763,
+            "abs_diff": 1e-06,
+            "passed": true
+          },
+          "pr_auc": {
+            "saved": 0.708847,
+            "reproduced": 0.708847,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "accuracy": {
+            "saved": 0.799478,
+            "reproduced": 0.799478,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "balanced_accuracy": {
+            "saved": 0.801975,
+            "reproduced": 0.801975,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "precision": {
+            "saved": 0.557484,
+            "reproduced": 0.557484,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "recall": {
+            "saved": 0.806787,
+            "reproduced": 0.806787,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "f1_score": {
+            "saved": 0.659357,
+            "reproduced": 0.659357,
+            "abs_diff": 0.0,
+            "passed": true
+          },
+          "specificity": {
+            "saved": 0.797163,
+            "reproduced": 0.797163,
+            "abs_diff": 0.0,
+            "passed": true
+          }
+        }
+      },
+      "confusion_matrix_exact_match": true
+    }
+  },
+  "problem2_verification": {
+    "inference_time_seconds": 1.87,
+    "stations_evaluated": 13587,
+    "kmeans": {
+      "model_loaded_from": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem2_kmeans",
+      "k": 5,
+      "saved_silhouette": 0.312941,
+      "reproduced_silhouette": 0.312941,
+      "abs_diff": 3.8e-07,
+      "cluster_sizes_exact_match": true,
+      "passed": true
+    },
+    "bisecting_kmeans": {
+      "model_loaded_from": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem2_bisecting",
+      "k": 3,
+      "saved_silhouette": 0.282556,
+      "reproduced_silhouette": 0.282556,
+      "abs_diff": 2.9e-07,
+      "cluster_sizes_exact_match": true,
+      "passed": true
+    }
+  },
+  "generated_figures": [
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/06_problem1_model_comparison.png",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/07_problem1_feature_importance.png",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/11_problem1_hyperparameter_tuning.png",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/12_problem1_roc_pr_curves.png",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/08_problem2_elbow_silhouette.png",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/09_problem2_cluster_profiles.png",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/10_problem2_climate_world_map.png"
+  ]
+}
