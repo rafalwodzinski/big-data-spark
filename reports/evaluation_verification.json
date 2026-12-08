@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-08T15:38:40.236464+00:00",
+  "generated_at_utc": "2026-12-08T16:30:36.228221+00:00",
   "retraining_performed": false,
-  "execution_time_seconds": 89.03,
+  "execution_time_seconds": 89.32,
   "all_checks_passed": true,
   "problem1_verification": {
-    "inference_time_seconds": 84.94,
+    "inference_time_seconds": 85.02,
     "test_rows_evaluated": 13196987,
     "logistic_regression": {
       "model_loaded_from": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem1_lr",
@@ -124,7 +124,7 @@
     }
   },
   "problem2_verification": {
-    "inference_time_seconds": 1.58,
+    "inference_time_seconds": 1.57,
     "stations_evaluated": 13587,
     "kmeans": {
       "model_loaded_from": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem2_kmeans",

@@ -1,32 +1,16 @@
-"""Etap 01: Konwersja surowych danych NOAA GSOD do formatu kolumnowego Parquet.
+"""Moduł wczytywania surowych danych NOAA GSOD oraz metadanych stacji ISD.
 
-Wczytuje surowy plik GSOD (format stałoszerokościowy 138 znaków/wiersz zgodnie ze
-specyfikacją GSOD_DESC.txt) z jawnym schematem kolumn, opcjonalnie wzbogaca rekordy
-o metadane stacji pogodowych NOAA ISD (isd-history.csv) poprzez broadcast left join
-i zapisuje wynik do ``data/processed/gsod_raw.parquet``.
-
-Uwaga: Wartości zastępcze braków (np. 9999.9, 999.9, 99.99) są celowo zachowane
-w ``gsod_raw.parquet``, aby na etapie czyszczenia (Etap 02) wykonać pełny audyt
-jakości danych i rozkładu braków.
+Zawiera jawne definicje schematów (``GSOD_SCHEMA``, ``STATIONS_SCHEMA``),
+parser stałoszerokościowy zgodny ze specyfikacją ``GSOD_DESC.txt`` (138 znaków)
+oraz złączenie z metadanymi stacji metodą *broadcast left join*.
 """
 
 from __future__ import annotations
 
-import argparse
-import logging
-import time
 from pathlib import Path
 
 from pyspark.sql import DataFrame, SparkSession, functions as F
 from pyspark.sql.types import DoubleType, IntegerType, StringType, StructField, StructType
-
-from src.spark_session import create_spark_session, load_config, resolve_path
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
-)
-logger = logging.getLogger("01_ingest_to_parquet")
 
 # Jawny schemat dziennych obserwacji pogodowych GSOD (zgodny z GSOD_DESC.txt)
 GSOD_SCHEMA = StructType(
@@ -110,8 +94,6 @@ def parse_gsod_fixed_width(spark: SparkSession, input_path: Path) -> DataFrame:
     Odfiltrowywane są puste wiersze oraz powtórzone nagłówki zaczynające się od ``STN---``.
     """
     raw_lines = spark.read.text(str(input_path))
-
-    # Pominięcie nagłówków (również powtórzonych przy łączeniu plików rocznych) i pustych linii
     data_lines = raw_lines.filter(
         (F.length(F.col("value")) >= 138)
         & (~F.col("value").startswith("STN---"))
@@ -149,7 +131,6 @@ def parse_gsod_fixed_width(spark: SparkSession, input_path: Path) -> DataFrame:
         _trim_or_null(F.substring(v, 133, 6)).alias("FRSHTT"),
     )
 
-    # Wymuszenie dokładnej kolejności i typów z jawnego schematu GSOD_SCHEMA
     return parsed.select(
         [F.col(field.name).cast(field.dataType).alias(field.name) for field in GSOD_SCHEMA.fields]
     )
@@ -197,129 +178,9 @@ def enrich_with_stations(gsod_df: DataFrame, stations_df: DataFrame) -> DataFram
         F.col("ELEV_M"),
     )
 
-    joined = gsod_df.join(
+    return gsod_df.join(
         F.broadcast(station_cols),
         (gsod_df["STN"] == station_cols["_STN"])
         & (gsod_df["WBAN"] == station_cols["_WBAN"]),
         how="left",
     ).drop("_STN", "_WBAN")
-
-    return joined
-
-
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Konwersja surowych danych NOAA GSOD do typowanego formatu Parquet."
-    )
-    parser.add_argument(
-        "--config",
-        type=str,
-        default="configs/config.yaml",
-        help="Ścieżka do centralnego pliku konfiguracyjnego YAML.",
-    )
-    parser.add_argument(
-        "--sample",
-        action="store_true",
-        help="Użyj pliku sample.csv zamiast gsod_full.csv (tryb szybkiego testu).",
-    )
-    parser.add_argument(
-        "--input",
-        type=str,
-        default=None,
-        help="Opcjonalne nadpisanie ścieżki wejściowej surowego pliku GSOD.",
-    )
-    parser.add_argument(
-        "--output",
-        type=str,
-        default=None,
-        help="Opcjonalne nadpisanie ścieżki wyjściowej katalogu Parquet.",
-    )
-    parser.add_argument(
-        "--no-stations",
-        action="store_true",
-        help="Wyłącza dołączanie metadanych stacji z pliku isd-history.csv.",
-    )
-    return parser.parse_args()
-
-
-def main() -> None:
-    args = parse_args()
-    cfg = load_config(args.config)
-    paths_cfg = cfg["paths"]
-    ingest_cfg = cfg.get("ingestion", {})
-
-    if args.input:
-        input_path = resolve_path(args.input)
-    elif args.sample:
-        input_path = resolve_path(paths_cfg["raw_gsod_sample_csv"])
-    else:
-        input_path = resolve_path(paths_cfg["raw_gsod_csv"])
-
-    if args.output:
-        output_path = resolve_path(args.output)
-    elif args.sample:
-        output_path = resolve_path("data/processed/gsod_sample_raw.parquet")
-    else:
-        output_path = resolve_path(paths_cfg["raw_parquet"])
-
-    stations_csv_path = resolve_path(paths_cfg["raw_stations_csv"])
-    stations_parquet_path = resolve_path(paths_cfg["stations_parquet"])
-    join_stations = bool(ingest_cfg.get("join_station_metadata", True)) and not args.no_stations
-    partition_by = list(ingest_cfg.get("partition_by", []))
-    output_num_files = int(ingest_cfg.get("output_num_files", 32))
-
-    if not input_path.exists():
-        raise FileNotFoundError(f"Nie znaleziono surowego pliku GSOD: {input_path}")
-
-    t0 = time.perf_counter()
-    spark = create_spark_session(config=cfg, app_name="GSOD_01_Ingest_To_Parquet")
-
-    try:
-        logger.info("Wczytywanie surowych danych GSOD z: %s", input_path)
-        df = parse_gsod_fixed_width(spark, input_path)
-
-        if join_stations and stations_csv_path.exists():
-            logger.info("Wczytywanie metadanych stacji z: %s", stations_csv_path)
-            stations_df = load_station_metadata(spark, stations_csv_path)
-            stations_df.coalesce(1).write.mode("overwrite").parquet(str(stations_parquet_path))
-            logger.info("Zapisano metadane stacji w formacie Parquet: %s", stations_parquet_path)
-            df = enrich_with_stations(df, stations_df)
-        elif join_stations:
-            logger.warning(
-                "Nie znaleziono pliku metadanych stacji (%s); kontynuowanie bez złączenia.",
-                stations_csv_path,
-            )
-
-        logger.info("Zapisywanie zbioru Parquet do: %s", output_path)
-        output_path.parent.mkdir(parents=True, exist_ok=True)
-
-        writer_df = df.coalesce(1) if args.sample else df.coalesce(output_num_files)
-        writer = writer_df.write.mode("overwrite")
-        if partition_by:
-            writer = writer.partitionBy(*partition_by)
-        writer.parquet(str(output_path))
-
-        elapsed_write = time.perf_counter() - t0
-        logger.info("Zapis Parquet zakończony w %.2f s.", elapsed_write)
-
-        # Weryfikacja odczytu (czas, liczba rekordów, schemat)
-        t_read = time.perf_counter()
-        verify_df = spark.read.parquet(str(output_path))
-        row_count = verify_df.count()
-        elapsed_read = time.perf_counter() - t_read
-
-        logger.info(
-            "Weryfikacja odczytu udana: %d wierszy w %.2f s.",
-            row_count,
-            elapsed_read,
-        )
-        logger.info("Schemat wynikowego zbioru Parquet:")
-        verify_df.printSchema()
-        verify_df.show(5, truncate=False)
-    finally:
-        spark.stop()
-        logger.info("Sesja SparkSession została poprawnie zamknięta.")
-
-
-if __name__ == "__main__":
-    main()

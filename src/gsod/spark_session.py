@@ -18,7 +18,8 @@ from pyspark.sql import SparkSession
 
 logger = logging.getLogger(__name__)
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+# Katalog główny projektu (big-data-spark/)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_CONFIG_PATH = PROJECT_ROOT / "configs" / "config.yaml"
 
 
@@ -61,28 +62,20 @@ def create_spark_session(
 
     Ustawia parametry ``spark.driver.memory``, ``spark.sql.shuffle.partitions``,
     kompresję Parquet oraz dodatkowe opcje z sekcji ``spark.extra_conf`` pliku
-    ``config.yaml``. Dodatkowo przypina zmienne ``PYSPARK_PYTHON`` oraz
-    ``PYSPARK_DRIVER_PYTHON`` do bieżącego interpretera (środowiska conda).
-
-    Args:
-        config: Opcjonalny słownik konfiguracji. Jeśli None, wczytywany z ``config_path``.
-        config_path: Opcjonalna ścieżka do pliku ``config.yaml``.
-        app_name: Opcjonalne nadpisanie nazwy aplikacji (``spark.app.name``).
-
-    Returns:
-        Skonfigurowana instancja ``SparkSession``.
+    ``config.yaml``. Przypina również zmienne ``PYSPARK_PYTHON`` oraz
+    ``PYSPARK_DRIVER_PYTHON`` do aktywnego interpretera środowiska Conda.
     """
     cfg = config if config is not None else load_config(config_path)
     spark_cfg = cfg.get("spark", {})
 
-    # Wymuszenie użycia tego samego interpretera Pythona (środowiska conda) przez workery Sparka
+    # Wymuszenie użycia tego samego interpretera Pythona przez workery Sparka
     os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
     os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
 
     resolved_app_name = app_name or spark_cfg.get("app_name", "GSOD_BigData_Spark")
     master = spark_cfg.get("master", "local[*]")
-    driver_memory = str(spark_cfg.get("driver_memory", "8g"))
-    driver_max_result_size = str(spark_cfg.get("driver_max_result_size", "2g"))
+    driver_memory = str(spark_cfg.get("driver_memory", "16g"))
+    driver_max_result_size = str(spark_cfg.get("driver_max_result_size", "4g"))
     shuffle_partitions = str(spark_cfg.get("shuffle_partitions", 64))
     parquet_compression = str(spark_cfg.get("parquet_compression", "snappy"))
 
