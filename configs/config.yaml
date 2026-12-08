@@ -1,0 +1,112 @@
+# Centralny plik konfiguracyjny projektu Big Data w Apache Spark (PySpark) na danych NOAA GSOD.
+# Wszystkie ścieżki danych, limity zasobów Sparka, ziarno losowości, parametry podziału
+# oraz siatki hiperparametrów znajdują się tutaj dla pełnej powtarzalności eksperymentów.
+
+project:
+  name: "GSOD Big Data Spark ML"
+  random_seed: 42
+
+spark:
+  app_name: "GSOD_BigData_Spark"
+  master: "local[*]"
+  driver_memory: "8g"
+  driver_max_result_size: "2g"
+  shuffle_partitions: 64
+  parquet_compression: "snappy"
+  log_level: "WARN"
+  extra_conf:
+    spark.driver.host: "127.0.0.1"
+    spark.driver.bindAddress: "127.0.0.1"
+    spark.sql.adaptive.enabled: "true"
+    spark.sql.adaptive.coalescePartitions.enabled: "true"
+    spark.serializer: "org.apache.spark.serializer.KryoSerializer"
+    spark.sql.debug.maxToStringFields: "100"
+
+paths:
+  # Surowe dane wejściowe (zbiór NOAA GSOD skopiowany do repozytorium)
+  raw_gsod_csv: "data/raw/gsod_full.csv"
+  raw_gsod_sample_csv: "data/raw/sample.csv"
+  raw_stations_csv: "data/raw/isd-history.csv"
+
+  # Przetworzone zbiory w formacie kolumnowym Parquet
+  raw_parquet: "data/processed/gsod_raw.parquet"
+  stations_parquet: "data/processed/stations.parquet"
+  clean_parquet: "data/processed/gsod_clean.parquet"
+
+  # Katalogi wynikowe (wytrenowane modele, raporty metryk, wykresy)
+  models_dir: "models"
+  reports_dir: "reports"
+  figures_dir: "reports/figures"
+
+ingestion:
+  # Czy dołączać metadane stacji NOAA ISD (LAT, LON, ELEV_M, CTRY, STATION_NAME)
+  # za pomocą broadcast left join po kluczu (STN, WBAN).
+  join_station_metadata: true
+  # Opcjonalne partycjonowanie wyjściowego Parquet (np. ["YEAR"]).
+  # Pusta lista zapisuje płaski zbiór Parquet o zrównoważonej wielkości plików.
+  partition_by: []
+  # Docelowa liczba plików partycji Parquet (ogranicza narzut drobnych plików).
+  output_num_files: 32
+
+cleaning:
+  # Kody wartości zastępczych oznaczające brak pomiaru wg dokumentacji GSOD_DESC.txt
+  missing_sentinels:
+    9999.9: ["TEMP", "DEWP", "SLP", "STP", "MAX", "MIN"]
+    999.9: ["VISIB", "WDSP", "MXSPD", "GUST", "SNDP"]
+    99.99: ["PRCP"]
+
+split:
+  # Proporcje podziału na zbiór treningowy / walidacyjny / testowy (dla podziału losowego)
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  # Granice podziału czasowego (do doprecyzowania po EDA rozkładu lat)
+  strategy: "temporal"
+  train_end_year: 2015
+  val_end_year: 2017
+
+ml:
+  cv_num_folds: 3
+  parallelism: 4
+
+  # Problem 1: Uczenie nadzorowane (klasyfikacja / regresja)
+  classification:
+    logistic_regression:
+      reg_param: [0.001, 0.01, 0.1]
+      elastic_net_param: [0.0, 0.5, 1.0]
+      max_iter: [50, 100]
+    random_forest:
+      num_trees: [50, 100]
+      max_depth: [5, 10, 15]
+      min_instances_per_node: [10, 50]
+    gbt:
+      max_iter: [30, 60]
+      max_depth: [4, 6]
+      step_size: [0.05, 0.1]
+
+  regression:
+    linear_regression:
+      reg_param: [0.001, 0.01, 0.1]
+      elastic_net_param: [0.0, 0.5, 1.0]
+      max_iter: [50, 100]
+    random_forest:
+      num_trees: [50, 100]
+      max_depth: [6, 10, 14]
+    gbt:
+      max_iter: [30, 60]
+      max_depth: [4, 6]
+      step_size: [0.05, 0.1]
+
+  # Problem 2: Uczenie nienadzorowane (grupowanie / odkrywanie częstych wzorców)
+  clustering:
+    kmeans:
+      k: [3, 4, 5, 6, 8, 10]
+      max_iter: [30]
+    bisecting_kmeans:
+      k: [3, 4, 5, 6, 8, 10]
+      max_iter: [30]
+
+  fpm:
+    fp_growth:
+      min_support: [0.005, 0.01, 0.02]
+      min_confidence: [0.2, 0.4, 0.6]

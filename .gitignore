@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Surowe i przetworzone dane oraz wytrenowane modele (duże pliki generowane/pobierane lokalnie)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*
+!models/.gitkeep
+
+# Tymczasowe pliki Apache Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# System operacyjny / IDE
+.DS_Store
+.vscode/
+.idea/
+*.log
