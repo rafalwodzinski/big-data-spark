@@ -19,8 +19,9 @@ spark-warehouse/
 metastore_db/
 derby.log
 
-# System operacyjny / IDE
+# System operacyjny / IDE / robocze pliki sprawozdania
 .DS_Store
 .vscode/
 .idea/
 *.log
+*.tex
