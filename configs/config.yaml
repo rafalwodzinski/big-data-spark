@@ -37,6 +37,7 @@ paths:
   models_dir: "models"
   reports_dir: "reports"
   figures_dir: "reports/figures"
+  cleaning_summary_json: "reports/cleaning_summary.json"
 
 ingestion:
   # Czy dołączać metadane stacji NOAA ISD (LAT, LON, ELEV_M, CTRY, STATION_NAME)
@@ -49,11 +50,39 @@ ingestion:
   output_num_files: 32
 
 cleaning:
+  # Klucz unikalności rekordu do wykrywania i usuwania duplikatów
+  dedup_key: ["STN", "WBAN", "YEARMODA"]
+
   # Kody wartości zastępczych oznaczające brak pomiaru wg dokumentacji GSOD_DESC.txt
   missing_sentinels:
     9999.9: ["TEMP", "DEWP", "SLP", "STP", "MAX", "MIN"]
     999.9: ["VISIB", "WDSP", "MXSPD", "GUST", "SNDP"]
     99.99: ["PRCP"]
+
+  # Próg udziału braków powyżej którego kolumna jest usuwana ze zbioru (0.70 = 70%)
+  max_missing_ratio: 0.70
+
+  # Dozwolone kody flagi opadów wg specyfikacji GSOD_DESC.txt (A-I)
+  valid_prcp_flags: ["A", "B", "C", "D", "E", "F", "G", "H", "I"]
+
+  # Fizyczne granice poprawności wartości (reguły walidacji i usuwania anomalii)
+  physical_bounds:
+    TEMP: [-130.0, 140.0]    # °F (ekstrema ziemskie: -128.6°F do +134.1°F)
+    DEWP: [-140.0, 100.0]    # °F (punkt rosy nie może przekraczać fizycznych maksimów)
+    MAX: [-130.0, 140.0]     # °F
+    MIN: [-130.0, 140.0]     # °F
+    SLP: [850.0, 1090.0]     # mb (ciśnienie zredukowane do poziomu morza)
+    STP: [300.0, 1090.0]     # mb (ciśnienie na poziomie stacji, w tym wysokogórskich)
+    VISIB: [0.0, 100.0]      # mile (widoczność nieujemna)
+    WDSP: [0.0, 250.0]       # węzły (średnia prędkość wiatru nieujemna)
+    MXSPD: [0.0, 250.0]      # węzły (maksymalna prędkość wiatru nieujemna)
+    PRCP: [0.0, 80.0]        # cale (dobowy opad nieujemny; rekord świata ~71.9 cala)
+
+  # Czy zerować (zamieniać na NULL) sztuczne współrzędne (LAT=0.0, LON=0.0) tzw. Null Island
+  nullify_zero_coordinates: true
+
+  # Docelowa liczba plików partycji wynikowego zbioru gsod_clean.parquet
+  output_num_files: 32
 
 split:
   # Proporcje podziału na zbiór treningowy / walidacyjny / testowy (dla podziału losowego)

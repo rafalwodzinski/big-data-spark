@@ -1,0 +1,629 @@
+{
+  "generated_at_utc": "2026-12-08T13:46:46.370186+00:00",
+  "input_path": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/data/processed/gsod_raw.parquet",
+  "output_path": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/data/processed/gsod_clean.parquet",
+  "execution_time_seconds": 80.73,
+  "spark_caching": {
+    "storage_level": "MEMORY_AND_DISK",
+    "persisted_stages": [
+      "df_nullified (audyt jakości przed czyszczeniem + źródło dla deduplikacji)",
+      "df_clean (zapis do Parquet + końcowa weryfikacja DoD)"
+    ],
+    "unpersisted_cleanly": true
+  },
+  "record_counts": {
+    "before_cleaning": 42486205,
+    "after_deduplication": 42486204,
+    "removed_duplicates": 1,
+    "after_physical_filters": 42486204,
+    "removed_physical_anomalies": 0,
+    "final_clean_rows": 42486204,
+    "total_removed_rows": 1,
+    "retained_pct": 99.999998
+  },
+  "duplicates_check": {
+    "key_columns": [
+      "STN",
+      "WBAN",
+      "YEARMODA"
+    ],
+    "duplicates_before": 1,
+    "duplicates_after": 0
+  },
+  "anomalies_detected_before_filtering": {
+    "TEMP_out_of_bounds": 0,
+    "DEWP_out_of_bounds": 0,
+    "MAX_out_of_bounds": 0,
+    "MIN_out_of_bounds": 0,
+    "SLP_out_of_bounds": 0,
+    "STP_out_of_bounds": 0,
+    "VISIB_out_of_bounds": 0,
+    "WDSP_out_of_bounds": 0,
+    "MXSPD_out_of_bounds": 0,
+    "PRCP_out_of_bounds": 0,
+    "max_lt_min": 0,
+    "temp_gt_max": 0,
+    "temp_lt_min": 0,
+    "dewp_gt_temp": 0,
+    "mxspd_lt_wdsp": 0,
+    "invalid_date": 0,
+    "invalid_frshtt": 0,
+    "null_island_coords": 1319
+  },
+  "geo_cleaning": {
+    "nullify_zero_coordinates": true,
+    "null_island_records_cleaned": 1319
+  },
+  "sentinel_replacement": {
+    "configured_sentinels": {
+      "9999.9": [
+        "TEMP",
+        "DEWP",
+        "SLP",
+        "STP",
+        "MAX",
+        "MIN"
+      ],
+      "999.9": [
+        "VISIB",
+        "WDSP",
+        "MXSPD",
+        "GUST",
+        "SNDP"
+      ],
+      "99.99": [
+        "PRCP"
+      ]
+    },
+    "remaining_sentinels_after_cleaning": {
+      "TEMP": 0,
+      "DEWP": 0,
+      "SLP": 0,
+      "STP": 0,
+      "MAX": 0,
+      "MIN": 0,
+      "VISIB": 0,
+      "WDSP": 0,
+      "MXSPD": 0,
+      "PRCP": 0
+    },
+    "zero_sentinels_verified": true
+  },
+  "dropped_columns": {
+    "threshold_ratio": 0.7,
+    "columns": {
+      "GUST": {
+        "missing_count": 32358737,
+        "missing_pct": 76.1629,
+        "reason": "Skrajnie wysoki odsetek braków (>70%): porywy wiatru raportuje tylko część stacji i wyłącznie podczas wystąpienia istotnych porywów."
+      },
+      "SNDP": {
+        "missing_count": 39665161,
+        "missing_pct": 93.3601,
+        "reason": "Skrajnie wysoki odsetek braków (>70%): większość stacji NOAA nie raportuje zera w dni bez pokrywy śnieżnej i wpisuje kod braku 999.9 (wg GSOD_DESC.txt)."
+      },
+      "STATE": {
+        "missing_count": 32932212,
+        "missing_pct": 77.5127,
+        "reason": "Skrajnie wysoki odsetek braków (>70%): kod stanu z metadanych ISD dotyczy niemal wyłącznie stacji w USA/Kanadzie, dla większości świata jest pusty."
+      }
+    }
+  },
+  "engineered_columns": {
+    "frshtt_binary_columns": [
+      "is_fog",
+      "is_rain",
+      "is_snow",
+      "is_hail",
+      "is_thunder",
+      "is_tornado"
+    ],
+    "temporal_columns": [
+      "year",
+      "month",
+      "day",
+      "day_of_year"
+    ],
+    "normalized_flag_columns": [
+      "PRCP_FLAG",
+      "MAX_FLAG",
+      "MIN_FLAG"
+    ],
+    "dropped_raw_replaced_columns": [
+      "YEAR",
+      "MONTH",
+      "DAY",
+      "FRSHTT"
+    ]
+  },
+  "prcp_flag_distribution": {
+    "before": {
+      "G": 18415405,
+      "I": 14485800,
+      "F": 3714700,
+      "NULL": 3688581,
+      "E": 1193093,
+      "A": 397618,
+      "B": 197659,
+      "H": 175184,
+      "C": 127219,
+      "D": 90946
+    },
+    "after": {
+      "G": 18415404,
+      "I": 14485800,
+      "F": 3714700,
+      "MISSING": 3688581,
+      "E": 1193093,
+      "A": 397618,
+      "B": 197659,
+      "H": 175184,
+      "C": 127219,
+      "D": 90946
+    }
+  },
+  "frshtt_phenomena_summary": {
+    "is_fog": {
+      "positive_count": 2534773,
+      "positive_pct": 5.9661
+    },
+    "is_rain": {
+      "positive_count": 10221171,
+      "positive_pct": 24.0576
+    },
+    "is_snow": {
+      "positive_count": 3171503,
+      "positive_pct": 7.4648
+    },
+    "is_hail": {
+      "positive_count": 49261,
+      "positive_pct": 0.1159
+    },
+    "is_thunder": {
+      "positive_count": 2016775,
+      "positive_pct": 4.7469
+    },
+    "is_tornado": {
+      "positive_count": 3957,
+      "positive_pct": 0.0093
+    }
+  },
+  "missingness_before_cleaning": {
+    "STN": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "WBAN": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "YEARMODA": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "YEAR": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "MONTH": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "DAY": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "TEMP": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "TEMP_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "DEWP": {
+      "missing_count": 1599636,
+      "missing_pct": 3.7651
+    },
+    "DEWP_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "SLP": {
+      "missing_count": 15723441,
+      "missing_pct": 37.0083
+    },
+    "SLP_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "STP": {
+      "missing_count": 14078999,
+      "missing_pct": 33.1378
+    },
+    "STP_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "VISIB": {
+      "missing_count": 10384287,
+      "missing_pct": 24.4415
+    },
+    "VISIB_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "WDSP": {
+      "missing_count": 1835996,
+      "missing_pct": 4.3214
+    },
+    "WDSP_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "MXSPD": {
+      "missing_count": 2389893,
+      "missing_pct": 5.6251
+    },
+    "GUST": {
+      "missing_count": 32358737,
+      "missing_pct": 76.1629
+    },
+    "MAX": {
+      "missing_count": 30218,
+      "missing_pct": 0.0711
+    },
+    "MAX_FLAG": {
+      "missing_count": 26316780,
+      "missing_pct": 61.9419
+    },
+    "MIN": {
+      "missing_count": 28541,
+      "missing_pct": 0.0672
+    },
+    "MIN_FLAG": {
+      "missing_count": 24255395,
+      "missing_pct": 57.09
+    },
+    "PRCP": {
+      "missing_count": 3688581,
+      "missing_pct": 8.6818
+    },
+    "PRCP_FLAG": {
+      "missing_count": 3688581,
+      "missing_pct": 8.6818
+    },
+    "SNDP": {
+      "missing_count": 39665161,
+      "missing_pct": 93.3601
+    },
+    "FRSHTT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "STATION_NAME": {
+      "missing_count": 98246,
+      "missing_pct": 0.2312
+    },
+    "CTRY": {
+      "missing_count": 103576,
+      "missing_pct": 0.2438
+    },
+    "STATE": {
+      "missing_count": 32932212,
+      "missing_pct": 77.5127
+    },
+    "LAT": {
+      "missing_count": 98858,
+      "missing_pct": 0.2327
+    },
+    "LON": {
+      "missing_count": 98858,
+      "missing_pct": 0.2327
+    },
+    "ELEV_M": {
+      "missing_count": 98858,
+      "missing_pct": 0.2327
+    }
+  },
+  "missingness_after_cleaning": {
+    "STN": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "WBAN": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "YEARMODA": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "TEMP": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "TEMP_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "DEWP": {
+      "missing_count": 1599636,
+      "missing_pct": 3.7651
+    },
+    "DEWP_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "SLP": {
+      "missing_count": 15723440,
+      "missing_pct": 37.0083
+    },
+    "SLP_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "STP": {
+      "missing_count": 14078998,
+      "missing_pct": 33.1378
+    },
+    "STP_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "VISIB": {
+      "missing_count": 10384287,
+      "missing_pct": 24.4416
+    },
+    "VISIB_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "WDSP": {
+      "missing_count": 1835996,
+      "missing_pct": 4.3214
+    },
+    "WDSP_CNT": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "MXSPD": {
+      "missing_count": 2389893,
+      "missing_pct": 5.6251
+    },
+    "MAX": {
+      "missing_count": 30218,
+      "missing_pct": 0.0711
+    },
+    "MAX_FLAG": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "MIN": {
+      "missing_count": 28541,
+      "missing_pct": 0.0672
+    },
+    "MIN_FLAG": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "PRCP": {
+      "missing_count": 3688581,
+      "missing_pct": 8.6818
+    },
+    "PRCP_FLAG": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "STATION_NAME": {
+      "missing_count": 98246,
+      "missing_pct": 0.2312
+    },
+    "CTRY": {
+      "missing_count": 103576,
+      "missing_pct": 0.2438
+    },
+    "LAT": {
+      "missing_count": 100177,
+      "missing_pct": 0.2358
+    },
+    "LON": {
+      "missing_count": 100177,
+      "missing_pct": 0.2358
+    },
+    "ELEV_M": {
+      "missing_count": 100177,
+      "missing_pct": 0.2358
+    },
+    "is_fog": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "is_rain": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "is_snow": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "is_hail": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "is_thunder": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "is_tornado": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "year": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "month": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "day": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    },
+    "day_of_year": {
+      "missing_count": 0,
+      "missing_pct": 0.0
+    }
+  },
+  "final_schema": [
+    {
+      "name": "STN",
+      "type": "string"
+    },
+    {
+      "name": "WBAN",
+      "type": "string"
+    },
+    {
+      "name": "YEARMODA",
+      "type": "int"
+    },
+    {
+      "name": "TEMP",
+      "type": "double"
+    },
+    {
+      "name": "TEMP_CNT",
+      "type": "int"
+    },
+    {
+      "name": "DEWP",
+      "type": "double"
+    },
+    {
+      "name": "DEWP_CNT",
+      "type": "int"
+    },
+    {
+      "name": "SLP",
+      "type": "double"
+    },
+    {
+      "name": "SLP_CNT",
+      "type": "int"
+    },
+    {
+      "name": "STP",
+      "type": "double"
+    },
+    {
+      "name": "STP_CNT",
+      "type": "int"
+    },
+    {
+      "name": "VISIB",
+      "type": "double"
+    },
+    {
+      "name": "VISIB_CNT",
+      "type": "int"
+    },
+    {
+      "name": "WDSP",
+      "type": "double"
+    },
+    {
+      "name": "WDSP_CNT",
+      "type": "int"
+    },
+    {
+      "name": "MXSPD",
+      "type": "double"
+    },
+    {
+      "name": "MAX",
+      "type": "double"
+    },
+    {
+      "name": "MAX_FLAG",
+      "type": "string"
+    },
+    {
+      "name": "MIN",
+      "type": "double"
+    },
+    {
+      "name": "MIN_FLAG",
+      "type": "string"
+    },
+    {
+      "name": "PRCP",
+      "type": "double"
+    },
+    {
+      "name": "PRCP_FLAG",
+      "type": "string"
+    },
+    {
+      "name": "STATION_NAME",
+      "type": "string"
+    },
+    {
+      "name": "CTRY",
+      "type": "string"
+    },
+    {
+      "name": "LAT",
+      "type": "double"
+    },
+    {
+      "name": "LON",
+      "type": "double"
+    },
+    {
+      "name": "ELEV_M",
+      "type": "double"
+    },
+    {
+      "name": "is_fog",
+      "type": "int"
+    },
+    {
+      "name": "is_rain",
+      "type": "int"
+    },
+    {
+      "name": "is_snow",
+      "type": "int"
+    },
+    {
+      "name": "is_hail",
+      "type": "int"
+    },
+    {
+      "name": "is_thunder",
+      "type": "int"
+    },
+    {
+      "name": "is_tornado",
+      "type": "int"
+    },
+    {
+      "name": "year",
+      "type": "int"
+    },
+    {
+      "name": "month",
+      "type": "int"
+    },
+    {
+      "name": "day",
+      "type": "int"
+    },
+    {
+      "name": "day_of_year",
+      "type": "int"
+    }
+  ]
+}
