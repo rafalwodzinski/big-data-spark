@@ -181,8 +181,8 @@ def main() -> None:
 
         # 7. Zapis wykresów, tabeli CSV i raportu JSON
         winner = "GBTClassifier" if gbt_metrics["pr_auc"] >= lr_metrics["pr_auc"] else "LogisticRegression"
-        fig_comp = figures_dir / "06_problem1_model_comparison.png"
-        fig_imp = figures_dir / "07_problem1_feature_importance.png"
+        fig_comp = figures_dir / "06_problem1_model_comparison.pdf"
+        fig_imp = figures_dir / "07_problem1_feature_importance.pdf"
         plot_model_comparison(lr_metrics, gbt_metrics, output_path=fig_comp)
         plot_feature_importances(lr_coefs, gbt_importances, output_path=fig_imp)
 

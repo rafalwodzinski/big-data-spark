@@ -42,7 +42,7 @@ big-data-spark/
 │   ├── problem1_*.{json,csv}           # Metryki klasyfikacji i strojenia (Etap 04)
 │   ├── problem2_*.{json,csv}           # Metryki grupowania i profile klastrów (Etap 05)
 │   ├── evaluation_verification.json    # Protokół weryfikacji zapisanych modeli bez treningu (Etap 06)
-│   └── figures/                        # 12 wykresów wysokiej rozdzielczości (01_*.png .. 12_*.png)
+│   └── figures/                        # 12 wykresów wektorowych PDF (01_*.pdf .. 12_*.pdf)
 ├── scripts/
 │   ├── 01_ingest_to_parquet.py         # Etap 01: stałoszerokościowy ingest GSOD + ISD -> Parquet
 │   ├── 02_data_cleaning.py             # Etap 02: czyszczenie, kody braków, deduplikacja, FRSHTT

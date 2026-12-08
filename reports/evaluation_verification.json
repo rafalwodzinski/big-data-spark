@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-08T16:30:36.228221+00:00",
+  "generated_at_utc": "2026-12-08T19:00:01.363991+00:00",
   "retraining_performed": false,
-  "execution_time_seconds": 89.32,
+  "execution_time_seconds": 88.57,
   "all_checks_passed": true,
   "problem1_verification": {
-    "inference_time_seconds": 85.02,
+    "inference_time_seconds": 84.79,
     "test_rows_evaluated": 13196987,
     "logistic_regression": {
       "model_loaded_from": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem1_lr",
@@ -124,7 +124,7 @@
     }
   },
   "problem2_verification": {
-    "inference_time_seconds": 1.57,
+    "inference_time_seconds": 1.54,
     "stations_evaluated": 13587,
     "kmeans": {
       "model_loaded_from": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem2_kmeans",
@@ -146,12 +146,12 @@
     }
   },
   "generated_figures": [
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/06_problem1_model_comparison.png",
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/07_problem1_feature_importance.png",
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/11_problem1_hyperparameter_tuning.png",
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/12_problem1_roc_pr_curves.png",
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/08_problem2_elbow_silhouette.png",
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/09_problem2_cluster_profiles.png",
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/10_problem2_climate_world_map.png"
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/06_problem1_model_comparison.pdf",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/07_problem1_feature_importance.pdf",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/11_problem1_hyperparameter_tuning.pdf",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/12_problem1_roc_pr_curves.pdf",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/08_problem2_elbow_silhouette.pdf",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/09_problem2_cluster_profiles.pdf",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/10_problem2_climate_world_map.pdf"
   ]
 }

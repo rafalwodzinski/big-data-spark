@@ -126,10 +126,10 @@
     "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/eda_yearly_trends.csv"
   ],
   "generated_figures": [
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/01_correlation_heatmap_pearson.png",
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/02_correlation_heatmap_spearman.png",
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/03_feature_distributions.png",
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/04_class_balance_and_frshtt.png",
-    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/05_seasonality_and_yearly_trends.png"
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/01_correlation_heatmap_pearson.pdf",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/02_correlation_heatmap_spearman.pdf",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/03_feature_distributions.pdf",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/04_class_balance_and_frshtt.pdf",
+    "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/05_seasonality_and_yearly_trends.pdf"
   ]
 }

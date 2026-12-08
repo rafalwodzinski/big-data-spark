@@ -443,8 +443,8 @@
   "artifacts": {
     "grid_comparison_csv": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/problem2_grid_comparison.csv",
     "cluster_profiles_csv": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/problem2_cluster_profiles.csv",
-    "elbow_silhouette_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/08_problem2_elbow_silhouette.png",
-    "cluster_profiles_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/09_problem2_cluster_profiles.png",
-    "world_map_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/10_problem2_climate_world_map.png"
+    "elbow_silhouette_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/08_problem2_elbow_silhouette.pdf",
+    "cluster_profiles_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/09_problem2_cluster_profiles.pdf",
+    "world_map_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/10_problem2_climate_world_map.pdf"
   }
 }

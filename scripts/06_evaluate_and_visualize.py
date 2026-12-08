@@ -199,14 +199,14 @@ def main() -> None:
             .toPandas()
         )
 
-        # 3. Generacja kompletu wykresów (300 DPI)
-        fig_p1_comp = figures_dir / "06_problem1_model_comparison.png"
-        fig_p1_imp = figures_dir / "07_problem1_feature_importance.png"
-        fig_p1_tune = figures_dir / "11_problem1_hyperparameter_tuning.png"
-        fig_p1_roc_pr = figures_dir / "12_problem1_roc_pr_curves.png"
-        fig_p2_elbow = figures_dir / "08_problem2_elbow_silhouette.png"
-        fig_p2_prof = figures_dir / "09_problem2_cluster_profiles.png"
-        fig_p2_map = figures_dir / "10_problem2_climate_world_map.png"
+        # 3. Generacja kompletu wykresów wektorowych PDF (300 DPI dla warstw rastrowych)
+        fig_p1_comp = figures_dir / "06_problem1_model_comparison.pdf"
+        fig_p1_imp = figures_dir / "07_problem1_feature_importance.pdf"
+        fig_p1_tune = figures_dir / "11_problem1_hyperparameter_tuning.pdf"
+        fig_p1_roc_pr = figures_dir / "12_problem1_roc_pr_curves.pdf"
+        fig_p2_elbow = figures_dir / "08_problem2_elbow_silhouette.pdf"
+        fig_p2_prof = figures_dir / "09_problem2_cluster_profiles.pdf"
+        fig_p2_map = figures_dir / "10_problem2_climate_world_map.pdf"
 
         plot_model_comparison(lr_reproduced, gbt_reproduced, fig_p1_comp)
         plot_feature_importances(

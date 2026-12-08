@@ -343,7 +343,7 @@
   "winner_by_pr_auc": "GBTClassifier",
   "artifacts": {
     "comparison_csv": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/problem1_model_comparison.csv",
-    "comparison_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/06_problem1_model_comparison.png",
-    "feature_importance_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/07_problem1_feature_importance.png"
+    "comparison_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/06_problem1_model_comparison.pdf",
+    "feature_importance_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/07_problem1_feature_importance.pdf"
   }
 }

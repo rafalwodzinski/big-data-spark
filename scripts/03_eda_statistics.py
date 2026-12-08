@@ -70,11 +70,11 @@ def _generate_all_eda_plots(
     train_end_year: int,
 ) -> list[str]:
     paths = [
-        figures_dir / "01_correlation_heatmap_pearson.png",
-        figures_dir / "02_correlation_heatmap_spearman.png",
-        figures_dir / "03_feature_distributions.png",
-        figures_dir / "04_class_balance_and_frshtt.png",
-        figures_dir / "05_seasonality_and_yearly_trends.png",
+        figures_dir / "01_correlation_heatmap_pearson.pdf",
+        figures_dir / "02_correlation_heatmap_spearman.pdf",
+        figures_dir / "03_feature_distributions.pdf",
+        figures_dir / "04_class_balance_and_frshtt.pdf",
+        figures_dir / "05_seasonality_and_yearly_trends.pdf",
     ]
     plot_correlation_heatmap(
         pearson_pdf, f"Macierz korelacji Pearsona (N = {corr_rows:,} kompletnych obserwacji)", paths[0]

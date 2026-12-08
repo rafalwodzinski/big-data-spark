@@ -834,6 +834,7 @@ def plot_climate_world_map(
             alpha=0.68,
             color=color,
             edgecolors="none",
+            rasterized=True,
             label=label_map[cid],
         )
 

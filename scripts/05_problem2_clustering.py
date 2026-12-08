@@ -122,9 +122,9 @@ def main() -> None:
         grid_pdf.drop(columns=["cluster_sizes"]).to_csv(grid_csv, index=False)
         winner_profiles_pdf.to_csv(profiles_csv, index=False)
 
-        fig_elbow = figures_dir / "08_problem2_elbow_silhouette.png"
-        fig_profiles = figures_dir / "09_problem2_cluster_profiles.png"
-        fig_map = figures_dir / "10_problem2_climate_world_map.png"
+        fig_elbow = figures_dir / "08_problem2_elbow_silhouette.pdf"
+        fig_profiles = figures_dir / "09_problem2_cluster_profiles.pdf"
+        fig_map = figures_dir / "10_problem2_climate_world_map.pdf"
 
         plot_elbow_and_silhouette(grid_pdf, fig_elbow)
         plot_cluster_profiles_heatmap(
