@@ -1,0 +1,3 @@
+model,roc_auc,pr_auc,f1_score,precision,recall,accuracy,balanced_accuracy,tn,fp,fn,tp,tuning_time_s,best_params
+LogisticRegression,0.798832,0.521633,0.557616,0.437483,0.768703,0.706609,0.727822,6884899,3137634,734243,2440211,248.67,"{""regParam"": 0.001, ""elasticNetParam"": 0.5, ""maxIter"": 50}"
+GBTClassifier,0.884762,0.708847,0.659357,0.557484,0.806787,0.799478,0.801975,7989595,2032938,613346,2561108,1509.55,"{""maxIter"": 30, ""maxDepth"": 6, ""stepSize"": 0.1}"

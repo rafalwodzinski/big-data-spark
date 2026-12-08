@@ -1,0 +1,349 @@
+{
+  "generated_at_utc": "2026-12-08T14:49:40.476755+00:00",
+  "problem": "Problem 1: Klasyfikacja binarna wystąpienia opadu deszczu (is_rain)",
+  "random_seed": 42,
+  "sample_fraction": 1.0,
+  "execution_time_seconds": 1857.08,
+  "data_split": {
+    "strategy": "temporal",
+    "train_condition": "year <= 2015",
+    "test_condition": "year > 2015",
+    "train_rows": 29289217,
+    "test_rows": 13196987,
+    "validation_method": "TrainValidationSplit(trainRatio=0.8)",
+    "selection_metric": "areaUnderPR"
+  },
+  "leakage_prevention": {
+    "excluded_columns": [
+      "PRCP",
+      "PRCP_FLAG",
+      "is_fog",
+      "is_snow",
+      "is_hail",
+      "is_thunder",
+      "is_tornado"
+    ],
+    "pipeline_fit_scope": "Wyłącznie zbiór treningowy (Imputer, StringIndexer, OneHotEncoder, StandardScaler, model)",
+    "class_weights_scope": "Wyłącznie zbiór treningowy"
+  },
+  "features": {
+    "numeric_features": [
+      "TEMP",
+      "DEWP",
+      "SLP",
+      "STP",
+      "VISIB",
+      "WDSP",
+      "MXSPD",
+      "LAT",
+      "LON",
+      "ELEV_M",
+      "temp_range",
+      "dew_depression"
+    ],
+    "cyclical_features": [
+      "month_sin",
+      "month_cos",
+      "doy_sin",
+      "doy_cos"
+    ],
+    "categorical_features": [
+      "lat_band",
+      "MAX_FLAG",
+      "MIN_FLAG"
+    ],
+    "assembled_feature_count": 33
+  },
+  "class_weights_train": {
+    "train_total": 29289217,
+    "train_neg_count": 22242500,
+    "train_pos_count": 7046717,
+    "train_pos_rate_pct": 24.0591,
+    "weight_class_0": 0.658407,
+    "weight_class_1": 2.078217
+  },
+  "models": {
+    "logistic_regression": {
+      "model_path": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem1_lr",
+      "reload_verified": true,
+      "tuning_time_seconds": 248.67,
+      "num_configs_tested": 6,
+      "best_params": {
+        "regParam": 0.001,
+        "elasticNetParam": 0.5,
+        "maxIter": 50
+      },
+      "best_val_score": 0.522893,
+      "all_configs": [
+        {
+          "config_id": 2,
+          "params": {
+            "regParam": 0.001,
+            "elasticNetParam": 0.5,
+            "maxIter": 50
+          },
+          "val_areaUnderPR": 0.522893
+        },
+        {
+          "config_id": 1,
+          "params": {
+            "regParam": 0.001,
+            "elasticNetParam": 0.0,
+            "maxIter": 50
+          },
+          "val_areaUnderPR": 0.522682
+        },
+        {
+          "config_id": 3,
+          "params": {
+            "regParam": 0.01,
+            "elasticNetParam": 0.0,
+            "maxIter": 50
+          },
+          "val_areaUnderPR": 0.519666
+        },
+        {
+          "config_id": 4,
+          "params": {
+            "regParam": 0.01,
+            "elasticNetParam": 0.5,
+            "maxIter": 50
+          },
+          "val_areaUnderPR": 0.517444
+        },
+        {
+          "config_id": 5,
+          "params": {
+            "regParam": 0.1,
+            "elasticNetParam": 0.0,
+            "maxIter": 50
+          },
+          "val_areaUnderPR": 0.498782
+        },
+        {
+          "config_id": 6,
+          "params": {
+            "regParam": 0.1,
+            "elasticNetParam": 0.5,
+            "maxIter": 50
+          },
+          "val_areaUnderPR": 0.480078
+        }
+      ],
+      "test_metrics": {
+        "roc_auc": 0.798832,
+        "pr_auc": 0.521633,
+        "accuracy": 0.706609,
+        "balanced_accuracy": 0.727822,
+        "precision": 0.437483,
+        "recall": 0.768703,
+        "f1_score": 0.557616,
+        "specificity": 0.686942,
+        "confusion_matrix": {
+          "tn": 6884899,
+          "fp": 3137634,
+          "fn": 734243,
+          "tp": 2440211,
+          "total": 13196987
+        }
+      },
+      "top_coefficients": [
+        {
+          "feature": "dew_depression_imp",
+          "coefficient": -1.216962
+        },
+        {
+          "feature": "MXSPD_imp",
+          "coefficient": 0.691031
+        },
+        {
+          "feature": "TEMP_imp",
+          "coefficient": 0.506863
+        },
+        {
+          "feature": "DEWP_imp",
+          "coefficient": 0.475405
+        },
+        {
+          "feature": "WDSP_imp",
+          "coefficient": -0.454997
+        },
+        {
+          "feature": "temp_range_imp",
+          "coefficient": -0.359936
+        },
+        {
+          "feature": "lat_band_ohe_temperate_north",
+          "coefficient": 0.213787
+        },
+        {
+          "feature": "SLP_imp",
+          "coefficient": -0.197942
+        },
+        {
+          "feature": "lat_band_ohe_tropical",
+          "coefficient": -0.188695
+        },
+        {
+          "feature": "LAT_imp",
+          "coefficient": 0.184534
+        },
+        {
+          "feature": "LON_imp",
+          "coefficient": 0.163972
+        },
+        {
+          "feature": "STP_imp",
+          "coefficient": -0.134958
+        },
+        {
+          "feature": "lat_band_ohe_polar_south",
+          "coefficient": -0.115252
+        },
+        {
+          "feature": "doy_sin",
+          "coefficient": 0.09994
+        },
+        {
+          "feature": "ELEV_M_imp",
+          "coefficient": 0.093545
+        }
+      ]
+    },
+    "gbt_classifier": {
+      "model_path": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/models/problem1_tree",
+      "reload_verified": true,
+      "tuning_time_seconds": 1509.55,
+      "num_configs_tested": 4,
+      "best_params": {
+        "maxIter": 30,
+        "maxDepth": 6,
+        "stepSize": 0.1
+      },
+      "best_val_score": 0.706879,
+      "all_configs": [
+        {
+          "config_id": 4,
+          "params": {
+            "maxIter": 30,
+            "maxDepth": 6,
+            "stepSize": 0.1
+          },
+          "val_areaUnderPR": 0.706879
+        },
+        {
+          "config_id": 2,
+          "params": {
+            "maxIter": 15,
+            "maxDepth": 6,
+            "stepSize": 0.1
+          },
+          "val_areaUnderPR": 0.684385
+        },
+        {
+          "config_id": 3,
+          "params": {
+            "maxIter": 30,
+            "maxDepth": 4,
+            "stepSize": 0.1
+          },
+          "val_areaUnderPR": 0.678348
+        },
+        {
+          "config_id": 1,
+          "params": {
+            "maxIter": 15,
+            "maxDepth": 4,
+            "stepSize": 0.1
+          },
+          "val_areaUnderPR": 0.65888
+        }
+      ],
+      "test_metrics": {
+        "roc_auc": 0.884762,
+        "pr_auc": 0.708847,
+        "accuracy": 0.799478,
+        "balanced_accuracy": 0.801975,
+        "precision": 0.557484,
+        "recall": 0.806787,
+        "f1_score": 0.659357,
+        "specificity": 0.797163,
+        "confusion_matrix": {
+          "tn": 7989595,
+          "fp": 2032938,
+          "fn": 613346,
+          "tp": 2561108,
+          "total": 13196987
+        }
+      },
+      "top_feature_importances": [
+        {
+          "feature": "VISIB_imp",
+          "importance": 0.172264
+        },
+        {
+          "feature": "dew_depression_imp",
+          "importance": 0.167492
+        },
+        {
+          "feature": "DEWP_imp",
+          "importance": 0.120035
+        },
+        {
+          "feature": "LON_imp",
+          "importance": 0.076979
+        },
+        {
+          "feature": "MXSPD_imp",
+          "importance": 0.071569
+        },
+        {
+          "feature": "TEMP_imp",
+          "importance": 0.069529
+        },
+        {
+          "feature": "SLP_imp",
+          "importance": 0.068816
+        },
+        {
+          "feature": "temp_range_imp",
+          "importance": 0.064996
+        },
+        {
+          "feature": "LAT_imp",
+          "importance": 0.060607
+        },
+        {
+          "feature": "ELEV_M_imp",
+          "importance": 0.03492
+        },
+        {
+          "feature": "month_cos",
+          "importance": 0.026342
+        },
+        {
+          "feature": "STP_imp",
+          "importance": 0.022622
+        },
+        {
+          "feature": "WDSP_imp",
+          "importance": 0.013082
+        },
+        {
+          "feature": "MIN_FLAG_ohe_HOURLY",
+          "importance": 0.006192
+        },
+        {
+          "feature": "doy_cos",
+          "importance": 0.004791
+        }
+      ]
+    }
+  },
+  "winner_by_pr_auc": "GBTClassifier",
+  "artifacts": {
+    "comparison_csv": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/problem1_model_comparison.csv",
+    "comparison_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/06_problem1_model_comparison.png",
+    "feature_importance_figure": "/Users/rafalwodzinski/Studia/BigData/big-data-spark/reports/figures/07_problem1_feature_importance.png"
+  }
+}

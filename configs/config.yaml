@@ -9,8 +9,8 @@ project:
 spark:
   app_name: "GSOD_BigData_Spark"
   master: "local[*]"
-  driver_memory: "8g"
-  driver_max_result_size: "2g"
+  driver_memory: "16g"
+  driver_max_result_size: "4g"
   shuffle_partitions: 64
   parquet_compression: "snappy"
   log_level: "WARN"
@@ -35,10 +35,13 @@ paths:
 
   # Katalogi wynikowe (wytrenowane modele, raporty metryk, wykresy)
   models_dir: "models"
+  problem1_lr_model: "models/problem1_lr"
+  problem1_tree_model: "models/problem1_tree"
   reports_dir: "reports"
   figures_dir: "reports/figures"
   cleaning_summary_json: "reports/cleaning_summary.json"
   eda_summary_json: "reports/eda_summary.json"
+  problem1_metrics_json: "reports/problem1_metrics.json"
 
 ingestion:
   # Czy dołączać metadane stacji NOAA ISD (LAT, LON, ELEV_M, CTRY, STATION_NAME)
@@ -145,22 +148,60 @@ split:
 
 ml:
   cv_num_folds: 3
-  parallelism: 4
+  validation_train_ratio: 0.80
+  parallelism: 1
 
-  # Problem 1: Uczenie nadzorowane (klasyfikacja / regresja)
+  # Problem 1: Uczenie nadzorowane — klasyfikacja binarnego zjawiska opadu deszczu (is_rain)
   classification:
+    target_column: "is_rain"
+    # Kolumny jawnie wykluczone (wyciek celu z tego samego dnia / identyfikatory)
+    excluded_leakage_columns:
+      - "PRCP"
+      - "PRCP_FLAG"
+      - "is_fog"
+      - "is_snow"
+      - "is_hail"
+      - "is_thunder"
+      - "is_tornado"
+    # Liczba bazowych cech numerycznych (bez MAX/MIN ze względu na współliniowość r=0.98 z TEMP;
+    # informacja z MAX/MIN jest zachowana w cechach domenowych temp_range i dew_depression)
+    numeric_features:
+      - "TEMP"
+      - "DEWP"
+      - "SLP"
+      - "STP"
+      - "VISIB"
+      - "WDSP"
+      - "MXSPD"
+      - "LAT"
+      - "LON"
+      - "ELEV_M"
+      - "temp_range"
+      - "dew_depression"
+    cyclical_features:
+      - "month_sin"
+      - "month_cos"
+      - "doy_sin"
+      - "doy_cos"
+    categorical_features:
+      - "lat_band"
+      - "MAX_FLAG"
+      - "MIN_FLAG"
+    imputer_strategy: "median"
+    imputer_relative_error: 0.01
+    use_class_weights: true
+    selection_metric: "areaUnderPR"
+
     logistic_regression:
       reg_param: [0.001, 0.01, 0.1]
-      elastic_net_param: [0.0, 0.5, 1.0]
-      max_iter: [50, 100]
-    random_forest:
-      num_trees: [50, 100]
-      max_depth: [5, 10, 15]
-      min_instances_per_node: [10, 50]
+      elastic_net_param: [0.0, 0.5]
+      max_iter: [50]
     gbt:
-      max_iter: [30, 60]
+      max_iter: [15, 30]
       max_depth: [4, 6]
-      step_size: [0.05, 0.1]
+      step_size: [0.1]
+      max_bins: 32
+      subsampling_rate: 0.8
 
   regression:
     linear_regression:
